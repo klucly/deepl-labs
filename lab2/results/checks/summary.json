@@ -1,0 +1,24 @@
+{
+  "A": {
+    "match": true,
+    "tables_equal": true,
+    "same_threshold": true,
+    "threshold_direct": 0.4,
+    "threshold_cumulative": 0.4
+  },
+  "B": {
+    "match": true,
+    "tables_equal": true,
+    "same_threshold": true,
+    "threshold_direct": "+inf",
+    "threshold_cumulative": "+inf"
+  },
+  "C": {
+    "match": true,
+    "tables_equal": true,
+    "same_threshold": true,
+    "threshold_direct": 0.8,
+    "threshold_cumulative": 0.8
+  },
+  "passed": true
+}
