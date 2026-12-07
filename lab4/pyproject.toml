@@ -1,0 +1,17 @@
+[project]
+name = "lab4"
+version = "0.1.0"
+description = "LR4: FP32 vs INT8 static post-training quantization"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy==2.5.5",
+    "onnx==1.23.2",
+    "onnxruntime==1.32.0",
+    "pillow==13.0.0",
+    "scikit-learn==1.9.1",
+    "torch==2.15.0",
+    "torchvision==0.29.2",
+]
+
+[tool.uv]
+package = false
