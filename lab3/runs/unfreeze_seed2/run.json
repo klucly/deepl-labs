@@ -1,0 +1,271 @@
+{
+  "regime": "unfreeze",
+  "seed": 2,
+  "val_macro_f1": 0.8807532956321128,
+  "train_loss_epoch8": 0.10182667971899112,
+  "train_seconds": 200.31075663899992,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5557119683424632,
+      "val_macro_f1": 0.9014259456153871
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.16041365365187327,
+      "val_macro_f1": 0.8960969032872291
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.12092193430289626,
+      "val_macro_f1": 0.8948909330448321
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.09107845343649387,
+      "val_macro_f1": 0.8941920230474794
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.12166591202219328,
+      "val_macro_f1": 0.8905740944005304
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.10075650171687206,
+      "val_macro_f1": 0.8884697663972969
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.08605751100927592,
+      "val_macro_f1": 0.8760508859326075
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.10182667971899112,
+      "val_macro_f1": 0.8807532956321128
+    }
+  ],
+  "split_sha256": "148dad92de9a18670c177df9f8757aa6519fb0ea6d74a8ba723cfc4453f0a1bc",
+  "git": {
+    "commit": null,
+    "dirty": true
+  },
+  "versions": {
+    "python": "3.12.12",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "pillow": "13.0.0"
+  },
+  "device": {
+    "type": "cpu",
+    "name": "cpu"
+  },
+  "classes": [
+    "buildings",
+    "forest",
+    "glacier",
+    "mountain",
+    "sea",
+    "street"
+  ],
+  "img_size": 160,
+  "transforms": {
+    "train": [
+      {
+        "name": "RandomResizedCrop",
+        "size": [
+          160,
+          160
+        ],
+        "scale": [
+          0.7,
+          1.0
+        ],
+        "ratio": [
+          0.75,
+          1.3333333333333333
+        ],
+        "interpolation": "InterpolationMode.BILINEAR",
+        "antialias": true
+      },
+      {
+        "name": "RandomHorizontalFlip",
+        "p": 0.5
+      },
+      {
+        "name": "ToTensor"
+      },
+      {
+        "name": "Normalize",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "inplace": false
+      }
+    ],
+    "validation_test": [
+      {
+        "name": "Resize",
+        "size": [
+          160,
+          160
+        ],
+        "interpolation": "InterpolationMode.BILINEAR",
+        "antialias": true,
+        "max_size": null
+      },
+      {
+        "name": "ToTensor"
+      },
+      {
+        "name": "Normalize",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "inplace": false
+      }
+    ],
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "model": {
+    "architecture": "resnet18",
+    "weights": "ResNet18_Weights.IMAGENET1K_V1",
+    "fc": {
+      "in_features": 512,
+      "out_features": 6,
+      "bias": true,
+      "init": "default"
+    },
+    "trainable": "layer4, fc",
+    "eval_modules_during_train": [
+      "conv1",
+      "bn1",
+      "layer1",
+      "layer2",
+      "layer3"
+    ],
+    "total_params": 11179590,
+    "trainable_params": 8396806,
+    "bn": {
+      "momentum": 0.1,
+      "eps": 1e-05
+    },
+    "dtype": "float32"
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "groups": [
+      {
+        "name": "fc",
+        "lr": 0.003,
+        "weight_decay": 0.0001,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "amsgrad": false,
+        "maximize": false,
+        "foreach": null,
+        "capturable": false,
+        "differentiable": false,
+        "fused": null,
+        "n_params": 3078,
+        "n_tensors": 2
+      },
+      {
+        "name": "layer4",
+        "lr": 0.0003,
+        "weight_decay": 0.0001,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "amsgrad": false,
+        "maximize": false,
+        "foreach": null,
+        "capturable": false,
+        "differentiable": false,
+        "fused": null,
+        "n_params": 8393728,
+        "n_tensors": 15
+      }
+    ]
+  },
+  "training": {
+    "epochs": 8,
+    "steps_per_epoch": 38,
+    "optimizer_steps": 304,
+    "last_batch_size": 16,
+    "train_loader": {
+      "train": true,
+      "batch_size": 32,
+      "shuffle": true,
+      "drop_last": false,
+      "num_workers": 0,
+      "pin_memory": false,
+      "timeout": 0,
+      "persistent_workers": false,
+      "prefetch_factor": null,
+      "generator": null,
+      "sampler": "RandomSampler",
+      "worker_init_fn": null
+    },
+    "eval_loader": {
+      "train": false,
+      "batch_size": 64,
+      "shuffle": false,
+      "drop_last": false,
+      "num_workers": 0,
+      "pin_memory": false,
+      "timeout": 0,
+      "persistent_workers": false,
+      "prefetch_factor": null,
+      "generator": null,
+      "sampler": "SequentialSampler",
+      "worker_init_fn": null
+    },
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "reduction": "mean",
+      "label_smoothing": 0.0,
+      "weight": null
+    },
+    "epoch_loss": "sum(Lb * |b|) / 1200",
+    "metric": "macro-F1",
+    "lr_schedule": null,
+    "grad_clip": null,
+    "mixed_precision": false,
+    "class_weights": null,
+    "early_stopping": false,
+    "epoch_or_checkpoint_selection": null,
+    "train_seconds_includes_validation": true
+  }
+}

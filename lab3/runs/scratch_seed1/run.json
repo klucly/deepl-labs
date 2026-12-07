@@ -1,0 +1,247 @@
+{
+  "regime": "scratch",
+  "seed": 1,
+  "val_macro_f1": 0.3917937418224757,
+  "train_loss_epoch8": 0.9985823615392049,
+  "train_seconds": 379.069915718,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.6178769556681316,
+      "val_macro_f1": 0.3783752624704175
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.2359362173080444,
+      "val_macro_f1": 0.3784097303999759
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.1698944067955017,
+      "val_macro_f1": 0.4488346859966567
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.1311609180768332,
+      "val_macro_f1": 0.39779424124583795
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.1145297543207804,
+      "val_macro_f1": 0.5361723805503642
+    },
+    {
+      "epoch": 6,
+      "train_loss": 1.030121591091156,
+      "val_macro_f1": 0.4811518809201474
+    },
+    {
+      "epoch": 7,
+      "train_loss": 1.0419101079305013,
+      "val_macro_f1": 0.5143589621303372
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.9985823615392049,
+      "val_macro_f1": 0.3917937418224757
+    }
+  ],
+  "split_sha256": "148dad92de9a18670c177df9f8757aa6519fb0ea6d74a8ba723cfc4453f0a1bc",
+  "git": {
+    "commit": null,
+    "dirty": true
+  },
+  "versions": {
+    "python": "3.12.12",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "pillow": "13.0.0"
+  },
+  "device": {
+    "type": "cpu",
+    "name": "cpu"
+  },
+  "classes": [
+    "buildings",
+    "forest",
+    "glacier",
+    "mountain",
+    "sea",
+    "street"
+  ],
+  "img_size": 160,
+  "transforms": {
+    "train": [
+      {
+        "name": "RandomResizedCrop",
+        "size": [
+          160,
+          160
+        ],
+        "scale": [
+          0.7,
+          1.0
+        ],
+        "ratio": [
+          0.75,
+          1.3333333333333333
+        ],
+        "interpolation": "InterpolationMode.BILINEAR",
+        "antialias": true
+      },
+      {
+        "name": "RandomHorizontalFlip",
+        "p": 0.5
+      },
+      {
+        "name": "ToTensor"
+      },
+      {
+        "name": "Normalize",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "inplace": false
+      }
+    ],
+    "validation_test": [
+      {
+        "name": "Resize",
+        "size": [
+          160,
+          160
+        ],
+        "interpolation": "InterpolationMode.BILINEAR",
+        "antialias": true,
+        "max_size": null
+      },
+      {
+        "name": "ToTensor"
+      },
+      {
+        "name": "Normalize",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "inplace": false
+      }
+    ],
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "model": {
+    "architecture": "resnet18",
+    "weights": null,
+    "fc": {
+      "in_features": 512,
+      "out_features": 6,
+      "bias": true,
+      "init": "default"
+    },
+    "trainable": "all",
+    "eval_modules_during_train": [],
+    "total_params": 11179590,
+    "trainable_params": 11179590,
+    "bn": {
+      "momentum": 0.1,
+      "eps": 1e-05
+    },
+    "dtype": "float32"
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "groups": [
+      {
+        "name": "all",
+        "lr": 0.003,
+        "weight_decay": 0.0001,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "amsgrad": false,
+        "maximize": false,
+        "foreach": null,
+        "capturable": false,
+        "differentiable": false,
+        "fused": null,
+        "n_params": 11179590,
+        "n_tensors": 62
+      }
+    ]
+  },
+  "training": {
+    "epochs": 8,
+    "steps_per_epoch": 38,
+    "optimizer_steps": 304,
+    "last_batch_size": 16,
+    "train_loader": {
+      "train": true,
+      "batch_size": 32,
+      "shuffle": true,
+      "drop_last": false,
+      "num_workers": 0,
+      "pin_memory": false,
+      "timeout": 0,
+      "persistent_workers": false,
+      "prefetch_factor": null,
+      "generator": null,
+      "sampler": "RandomSampler",
+      "worker_init_fn": null
+    },
+    "eval_loader": {
+      "train": false,
+      "batch_size": 64,
+      "shuffle": false,
+      "drop_last": false,
+      "num_workers": 0,
+      "pin_memory": false,
+      "timeout": 0,
+      "persistent_workers": false,
+      "prefetch_factor": null,
+      "generator": null,
+      "sampler": "SequentialSampler",
+      "worker_init_fn": null
+    },
+    "loss": {
+      "name": "CrossEntropyLoss",
+      "reduction": "mean",
+      "label_smoothing": 0.0,
+      "weight": null
+    },
+    "epoch_loss": "sum(Lb * |b|) / 1200",
+    "metric": "macro-F1",
+    "lr_schedule": null,
+    "grad_clip": null,
+    "mixed_precision": false,
+    "class_weights": null,
+    "early_stopping": false,
+    "epoch_or_checkpoint_selection": null,
+    "train_seconds_includes_validation": true
+  }
+}

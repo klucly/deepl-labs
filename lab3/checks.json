@@ -1,0 +1,498 @@
+{
+  "split": {
+    "cells": [
+      {
+        "label": "buildings",
+        "part": "train",
+        "count": 200,
+        "name_sum": 1996761,
+        "expected_count": 200,
+        "expected_name_sum": 1996761,
+        "match": true
+      },
+      {
+        "label": "buildings",
+        "part": "validation",
+        "count": 218,
+        "name_sum": 4837323,
+        "expected_count": 218,
+        "expected_name_sum": 4837323,
+        "match": true
+      },
+      {
+        "label": "buildings",
+        "part": "test",
+        "count": 219,
+        "name_sum": 4837559,
+        "expected_count": 219,
+        "expected_name_sum": 4837559,
+        "match": true
+      },
+      {
+        "label": "forest",
+        "part": "train",
+        "count": 200,
+        "name_sum": 2032625,
+        "expected_count": 200,
+        "expected_name_sum": 2032625,
+        "match": true
+      },
+      {
+        "label": "forest",
+        "part": "validation",
+        "count": 237,
+        "name_sum": 5276962,
+        "expected_count": 237,
+        "expected_name_sum": 5276962,
+        "match": true
+      },
+      {
+        "label": "forest",
+        "part": "test",
+        "count": 237,
+        "name_sum": 5291326,
+        "expected_count": 237,
+        "expected_name_sum": 5291326,
+        "match": true
+      },
+      {
+        "label": "glacier",
+        "part": "train",
+        "count": 200,
+        "name_sum": 2183923,
+        "expected_count": 200,
+        "expected_name_sum": 2183923,
+        "match": true
+      },
+      {
+        "label": "glacier",
+        "part": "validation",
+        "count": 276,
+        "name_sum": 6135652,
+        "expected_count": 276,
+        "expected_name_sum": 6135652,
+        "match": true
+      },
+      {
+        "label": "glacier",
+        "part": "test",
+        "count": 277,
+        "name_sum": 6157250,
+        "expected_count": 277,
+        "expected_name_sum": 6157250,
+        "match": true
+      },
+      {
+        "label": "mountain",
+        "part": "train",
+        "count": 200,
+        "name_sum": 1950345,
+        "expected_count": 200,
+        "expected_name_sum": 1950345,
+        "match": true
+      },
+      {
+        "label": "mountain",
+        "part": "validation",
+        "count": 262,
+        "name_sum": 5789535,
+        "expected_count": 262,
+        "expected_name_sum": 5789535,
+        "match": true
+      },
+      {
+        "label": "mountain",
+        "part": "test",
+        "count": 263,
+        "name_sum": 5849765,
+        "expected_count": 263,
+        "expected_name_sum": 5849765,
+        "match": true
+      },
+      {
+        "label": "sea",
+        "part": "train",
+        "count": 200,
+        "name_sum": 1987613,
+        "expected_count": 200,
+        "expected_name_sum": 1987613,
+        "match": true
+      },
+      {
+        "label": "sea",
+        "part": "validation",
+        "count": 255,
+        "name_sum": 5655068,
+        "expected_count": 255,
+        "expected_name_sum": 5655068,
+        "match": true
+      },
+      {
+        "label": "sea",
+        "part": "test",
+        "count": 255,
+        "name_sum": 5668011,
+        "expected_count": 255,
+        "expected_name_sum": 5668011,
+        "match": true
+      },
+      {
+        "label": "street",
+        "part": "train",
+        "count": 200,
+        "name_sum": 1841817,
+        "expected_count": 200,
+        "expected_name_sum": 1841817,
+        "match": true
+      },
+      {
+        "label": "street",
+        "part": "validation",
+        "count": 250,
+        "name_sum": 5541845,
+        "expected_count": 250,
+        "expected_name_sum": 5541845,
+        "match": true
+      },
+      {
+        "label": "street",
+        "part": "test",
+        "count": 251,
+        "name_sum": 5547533,
+        "expected_count": 251,
+        "expected_name_sum": 5547533,
+        "match": true
+      }
+    ],
+    "match": true,
+    "totals": {
+      "train": {
+        "count": 1200,
+        "name_sum": 11993084,
+        "expected_count": 1200,
+        "expected_name_sum": 11993084,
+        "match": true
+      },
+      "validation": {
+        "count": 1498,
+        "name_sum": 33236385,
+        "expected_count": 1498,
+        "expected_name_sum": 33236385,
+        "match": true
+      },
+      "test": {
+        "count": 1502,
+        "name_sum": 33351444,
+        "expected_count": 1502,
+        "expected_name_sum": 33351444,
+        "match": true
+      }
+    }
+  },
+  "split_sha256": "148dad92de9a18670c177df9f8757aa6519fb0ea6d74a8ba723cfc4453f0a1bc",
+  "disjoint_files": true,
+  "batch_figure": "figures/train_batch.png",
+  "ln6": 1.791759469228055,
+  "l0": {
+    "scratch": 2.047884941101074,
+    "frozen": 1.924394130706787
+  },
+  "parameters": [
+    {
+      "regime": "scratch",
+      "total": 11179590,
+      "trainable": 11179590,
+      "groups": [
+        {
+          "name": "all",
+          "lr": 0.003,
+          "weight_decay": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "n_params": 11179590,
+          "n_tensors": 62
+        }
+      ],
+      "frozen_parameter_in_optimizer": false
+    },
+    {
+      "regime": "frozen",
+      "total": 11179590,
+      "trainable": 3078,
+      "groups": [
+        {
+          "name": "fc",
+          "lr": 0.003,
+          "weight_decay": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "n_params": 3078,
+          "n_tensors": 2
+        }
+      ],
+      "frozen_parameter_in_optimizer": false
+    },
+    {
+      "regime": "unfreeze",
+      "total": 11179590,
+      "trainable": 8396806,
+      "groups": [
+        {
+          "name": "fc",
+          "lr": 0.003,
+          "weight_decay": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "n_params": 3078,
+          "n_tensors": 2
+        },
+        {
+          "name": "layer4",
+          "lr": 0.0003,
+          "weight_decay": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "n_params": 8393728,
+          "n_tensors": 15
+        }
+      ],
+      "frozen_parameter_in_optimizer": false
+    }
+  ],
+  "updates": [
+    {
+      "regime": "frozen",
+      "use_set_train_mode": true,
+      "losses": [
+        1.924394130706787,
+        1.765093445777893,
+        1.6138393878936768,
+        1.3872827291488647,
+        1.2887057065963745
+      ],
+      "modules": [
+        {
+          "module": "conv1",
+          "params_changed": false,
+          "bn_changed": null,
+          "n_bn_buffers": 0,
+          "expected_match": true
+        },
+        {
+          "module": "bn1",
+          "params_changed": false,
+          "bn_changed": false,
+          "n_bn_buffers": 2,
+          "expected_match": true
+        },
+        {
+          "module": "layer1",
+          "params_changed": false,
+          "bn_changed": false,
+          "n_bn_buffers": 8,
+          "expected_match": true
+        },
+        {
+          "module": "layer2",
+          "params_changed": false,
+          "bn_changed": false,
+          "n_bn_buffers": 10,
+          "expected_match": true
+        },
+        {
+          "module": "layer3",
+          "params_changed": false,
+          "bn_changed": false,
+          "n_bn_buffers": 10,
+          "expected_match": true
+        },
+        {
+          "module": "layer4",
+          "params_changed": false,
+          "bn_changed": false,
+          "n_bn_buffers": 10,
+          "expected_match": true
+        },
+        {
+          "module": "fc",
+          "params_changed": true,
+          "bn_changed": null,
+          "n_bn_buffers": 0,
+          "expected_match": true
+        }
+      ],
+      "layer1_0_bn1_running_mean_max_abs": 0.0,
+      "layer1_0_bn1_running_var_max_abs": 0.0
+    },
+    {
+      "regime": "unfreeze",
+      "use_set_train_mode": true,
+      "losses": [
+        1.8967176675796509,
+        1.3415433168411255,
+        1.1650547981262207,
+        0.7261971235275269,
+        0.6561573147773743
+      ],
+      "modules": [
+        {
+          "module": "conv1",
+          "params_changed": false,
+          "bn_changed": null,
+          "n_bn_buffers": 0,
+          "expected_match": true
+        },
+        {
+          "module": "bn1",
+          "params_changed": false,
+          "bn_changed": false,
+          "n_bn_buffers": 2,
+          "expected_match": true
+        },
+        {
+          "module": "layer1",
+          "params_changed": false,
+          "bn_changed": false,
+          "n_bn_buffers": 8,
+          "expected_match": true
+        },
+        {
+          "module": "layer2",
+          "params_changed": false,
+          "bn_changed": false,
+          "n_bn_buffers": 10,
+          "expected_match": true
+        },
+        {
+          "module": "layer3",
+          "params_changed": false,
+          "bn_changed": false,
+          "n_bn_buffers": 10,
+          "expected_match": true
+        },
+        {
+          "module": "layer4",
+          "params_changed": true,
+          "bn_changed": true,
+          "n_bn_buffers": 10,
+          "expected_match": true
+        },
+        {
+          "module": "fc",
+          "params_changed": true,
+          "bn_changed": null,
+          "n_bn_buffers": 0,
+          "expected_match": true
+        }
+      ],
+      "layer1_0_bn1_running_mean_max_abs": 0.0,
+      "layer1_0_bn1_running_var_max_abs": 0.0
+    }
+  ],
+  "bn_bug_forecast": "Prediction before the run (frozen, model.train() instead of set_train_mode).\nFrozen backbone parameters will not change. BatchNorm running statistics in the\nbackbone will change, including running_mean and running_var of layer1.0.bn1.\nOne train-loss curve would not show the buffer update, because the head is\ntrained either way.\n",
+  "bn_bug": {
+    "regime": "frozen",
+    "use_set_train_mode": false,
+    "losses": [
+      1.8869601488113403,
+      1.9456456899642944,
+      1.844244360923767,
+      1.6837120056152344,
+      1.4074041843414307
+    ],
+    "modules": [
+      {
+        "module": "conv1",
+        "params_changed": false,
+        "bn_changed": null,
+        "n_bn_buffers": 0
+      },
+      {
+        "module": "bn1",
+        "params_changed": false,
+        "bn_changed": true,
+        "n_bn_buffers": 2
+      },
+      {
+        "module": "layer1",
+        "params_changed": false,
+        "bn_changed": true,
+        "n_bn_buffers": 8
+      },
+      {
+        "module": "layer2",
+        "params_changed": false,
+        "bn_changed": true,
+        "n_bn_buffers": 10
+      },
+      {
+        "module": "layer3",
+        "params_changed": false,
+        "bn_changed": true,
+        "n_bn_buffers": 10
+      },
+      {
+        "module": "layer4",
+        "params_changed": false,
+        "bn_changed": true,
+        "n_bn_buffers": 10
+      },
+      {
+        "module": "fc",
+        "params_changed": true,
+        "bn_changed": null,
+        "n_bn_buffers": 0
+      }
+    ],
+    "layer1_0_bn1_running_mean_max_abs": 0.09283638000488281,
+    "layer1_0_bn1_running_var_max_abs": 0.12031435966491699
+  },
+  "device": {
+    "type": "cpu",
+    "name": "cpu"
+  },
+  "versions": {
+    "python": "3.12.12",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "pillow": "13.0.0"
+  }
+}
